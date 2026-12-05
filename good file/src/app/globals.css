@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f2a1a;
+  --color-primary: #24603c;
+  --color-link: #38802a;
+  --color-leaf: #60a830;
+  --color-tint: #e8f1e2;
+  --color-surface: #f4f8f1;
+  --color-line: #d5e2cc;
+  --color-muted: #4a5f52;
+  --color-field: #6f8a6b;
+  --color-danger: #b3261e;
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-leaf); color: var(--color-ink); }
+
+/* ---------- Typography (matches the Figma type scale) ---------- */
+@layer components {
+  .t-display { font-family: var(--font-serif); font-weight: 300; font-size: 2.75rem; line-height: 3rem; letter-spacing: -0.02em; text-wrap: balance; }
+  .t-h1 { font-family: var(--font-serif); font-weight: 300; font-size: 2.25rem; line-height: 2.625rem; letter-spacing: -0.015em; text-wrap: balance; }
+  .t-h2 { font-family: var(--font-serif); font-weight: 300; font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.01em; text-wrap: balance; }
+  .t-h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.5rem; line-height: 1.875rem; letter-spacing: -0.005em; }
+  .t-h4 { font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem; line-height: 1.625rem; }
+  .t-lead { font-size: 1.0625rem; line-height: 1.625rem; }
+  .t-body { font-size: 1rem; line-height: 1.5625rem; }
+  .t-small { font-size: 0.875rem; line-height: 1.3125rem; }
+  .t-eyebrow { font-size: 0.8125rem; line-height: 1rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-link); }
+  .t-caption { font-size: 0.75rem; line-height: 1rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+}
+@media (min-width: 1024px) {
+  .t-display { font-size: 4.5rem; line-height: 4.75rem; }
+  .t-h1 { font-size: 3.5rem; line-height: 3.875rem; letter-spacing: -0.02em; }
+  .t-h2 { font-size: 2.75rem; line-height: 3.125rem; }
+  .t-h3 { font-size: 2rem; line-height: 2.375rem; }
+  .t-h4 { font-size: 1.375rem; line-height: 1.75rem; }
+  .t-lead { font-size: 1.1875rem; line-height: 1.8125rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .t-display { font-size: 3.5rem; line-height: 3.875rem; }
+  .t-h1 { font-size: 2.75rem; line-height: 3.125rem; }
+  .t-h2 { font-size: 2.25rem; line-height: 2.625rem; }
+}
+
+/* ---------- Buttons (match the Figma Button component) ---------- */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.75rem 1.5rem; border-radius: 2px;
+    font-size: 0.9375rem; line-height: 1.25rem; font-weight: 500; text-align: center;
+    border: 1px solid transparent; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-ink); }
+  .btn-secondary { background: #fff; color: var(--color-primary); border-color: var(--color-primary); }
+  .btn-secondary:hover:not(:disabled) { background: var(--color-tint); }
+  .btn-inverse { background: #fff; color: var(--color-primary); }
+  .btn-inverse:hover:not(:disabled) { background: var(--color-tint); }
+  .btn-link { color: var(--color-primary); padding-inline: 0.25rem; text-underline-offset: 4px; }
+  .btn-link:hover { text-decoration: underline; }
+  .btn-link-light { color: #fff; padding-inline: 0.25rem; text-decoration: underline; text-underline-offset: 4px; }
+}
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+
+/* ---------- Helpers ---------- */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* ---------- Hero carousel ---------- */
+.hero-img { object-position: var(--pm); transition: transform 8s linear; transform: scale(1); }
+@media (min-width: 768px) { .hero-img { object-position: var(--pd); } }
+.hero-slide[data-active="true"] .hero-img { transform: scale(1.05); }
+@keyframes heroFill { from { width: 0%; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide[data-active="true"] .hero-img { transform: none; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
